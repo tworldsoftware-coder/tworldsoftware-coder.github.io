@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KatKat</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 10%,#0b5a63,transparent 55%),radial-gradient(circle at 90% 35%,#2858ff55,transparent 60%),#060a1c;color:#fff;font-family:-apple-system,system-ui,sans-serif;text-align:center}
+main{padding:28px;max-width:420px}
+h1{letter-spacing:.4em;margin:0 0 6px;font-size:28px;text-shadow:0 0 18px #22e5ff}
+.score{font-size:76px;font-weight:800;text-shadow:0 0 24px #22e5ff;margin:10px 0 0}
+p{color:#bff8ff;margin:6px 0 22px}
+a.b{display:block;padding:16px;border-radius:18px;font-weight:700;text-decoration:none;margin:10px 0}
+.p{background:linear-gradient(90deg,#22e5ff,#3a7bff);color:#02121f}
+.s{border:1px solid #8ff3ff66;color:#bff8ff}
+</style></head><body><main>
+<h1>KATKAT</h1>
+<div class="score" id="score"></div>
+<p id="line"></p>
+<a class="b p" id="open" href="#"></a>
+<a class="b s" id="store" href="https://apps.apple.com/tr/app/katkat-arcade/id6839748028"></a>
+</main>
+<script>
+var T={
+tr:{c:"%n sana meydan okuyor",f:"Bir arkadaşın sana meydan okuyor",o:"KatKat'ta aç ve geç",s:"App Store'dan indir"},
+en:{c:"%n challenges you",f:"A friend challenges you",o:"Open in KatKat and beat it",s:"Get it on the App Store"},
+de:{c:"%n fordert dich heraus",f:"Ein Freund fordert dich heraus",o:"In KatKat öffnen und schlagen",s:"Im App Store laden"},
+es:{c:"%n te reta",f:"Un amigo te reta",o:"Abrir en KatKat y superarlo",s:"Descargar en App Store"},
+pt:{c:"%n desafia você",f:"Um amigo desafia você",o:"Abrir no KatKat e superar",s:"Baixar na App Store"}};
+var l=(navigator.language||"tr").slice(0,2);var t=T[l]||T.en;
+var q=new URLSearchParams(location.search);
+var s=parseInt(q.get("s"),10),lv=parseInt(q.get("l"),10);
+var n=(q.get("n")||"").replace(/[\u0000-\u001f<>]/g,"").slice(0,16);
+var ok=s>0&&lv>0;
+document.getElementById("score").textContent=ok?s.toLocaleString(navigator.language):"";
+document.getElementById("line").textContent=n?t.c.replace("%n",n):t.f;
+document.getElementById("open").textContent=t.o;
+document.getElementById("store").textContent=t.s;
+if(ok){var u="katkat://challenge?s="+s+"&l="+lv+"&f="+(parseInt(q.get("f"),10)||0)+(n?"&n="+encodeURIComponent(n):"");
+document.getElementById("open").href=u;setTimeout(function(){location.href=u},300);}
+else{document.getElementById("open").href="katkat://";}
+</script></body></html>
