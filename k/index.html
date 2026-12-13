@@ -52,6 +52,12 @@ main{position:relative;z-index:2;width:100%;max-width:440px;padding:max(24px,env
 .feat div{flex:1;font-size:12px;color:#9fb4d8;letter-spacing:.04em}
 .feat svg{display:block;margin:0 auto 6px;width:26px;height:26px;stroke:#7fe9ff;fill:none;stroke-width:1.8;filter:drop-shadow(0 0 6px #22e5ff)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.card{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;margin-top:14px;background:linear-gradient(#ffffff14,#ffffff06),#0a1430f2}
+main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.stage{zoom:.82}.score{margin-top:0}
+@media (max-height:760px){.stage{zoom:.55}.score{font-size:64px}.chip{margin-top:6px}.lang{margin-top:8px!important}.feat{display:none}}
+@media (min-height:900px){.stage{zoom:1}}
 </style></head><body>
 <div class="bg"></div><div class="motes" id="motes"></div>
 <main>
